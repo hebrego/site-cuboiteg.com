@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const logo = 'img1.wsimg.com/isteam/ip/a5031d39-e467-4821-8707-2384810ca2bc/logo/0690ce3a-60dc-482f-a0bb-a5221a60292b.png/%EF%B9%95/rs=h%EF%B9%95160,cg%EF%B9%95true,m/qt=q%EF%B9%9595.webp';
+  const logo = 'img/044.webp';
 
   const header = `
     <div class="site-shell-header">
@@ -82,20 +82,6 @@
       </div>
     </footer>`;
 
-  const homeHero = `
-    <section class="home-hero" aria-labelledby="home-hero-title">
-      <div class="home-hero-overlay" aria-hidden="true"></div>
-      <div class="home-hero-content">
-        <p class="home-hero-kicker">Integración tecnológica empresarial</p>
-        <h1 id="home-hero-title">Inteligencia para la integración de tecnologías globales</h1>
-        <p>Soluciones de calidad mundial al servicio de tu empresa.</p>
-        <div class="home-hero-actions">
-          <a class="home-hero-primary" href="#706b1121-1480-4567-a10d-185ae85adcf6">Conoce nuestras soluciones</a>
-          <a class="home-hero-secondary" href="contacto.html">Habla con un asesor</a>
-        </div>
-      </div>
-    </section>`;
-
   document.querySelectorAll('[data-site-header]').forEach(function (mount) {
     mount.innerHTML = header;
   });
@@ -104,10 +90,6 @@
   });
 
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-  if (currentPage === 'index.html') {
-    const headerMount = document.querySelector('[data-site-header]');
-    if (headerMount) headerMount.insertAdjacentHTML('afterend', homeHero);
-  }
   document.querySelectorAll('[data-nav-page]').forEach(function (link) {
     if (link.getAttribute('data-nav-page') === currentPage) {
       link.classList.add('is-current');
@@ -129,6 +111,12 @@
         navigation.classList.remove('is-open');
         toggle.setAttribute('aria-expanded', 'false');
       });
+    });
+  }
+
+  if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js');
     });
   }
 })();

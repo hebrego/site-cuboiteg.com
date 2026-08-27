@@ -1,30 +1,17 @@
 // Service Worker for Sitiocubo Website
 // Provides caching and offline functionality
 
-const CACHE_NAME = 'sitiocubo-v1';
+const CACHE_NAME = 'sitiocubo-v4';
 const urlsToCache = [
   '/',
   '/index.html',
-  '/js/intersection-observer-fix.js',
-  '/radpack.js',
-  '/~/c/bs-_rollupPluginBabelHelpers.js',
-  '/~/c/bs-index3.js',
-  '/~/c/bs-themeOverrides.js',
-  '/~/c/bs-boldOutline.js',
-  '/~/c/bs-legacyOverrides.js',
-  '/~/c/bs-index.js',
-  '/~/c/bs-overlayTypes.js',
-  '/~/c/bs-defaultSocialIconPack.js',
-  '/~/c/bs-index2.js',
-  '/~/c/bs-dataAids.js',
-  '/~/c/bs-navigationDrawer.js',
-  '/~/c/bs-searchFormLocations.js',
-  '/~/c/_rollupPluginBabelHelpers.js',
-  '/~/c/_commonjsHelpers.js',
-  '/~/c/interopRequireDefault.js',
-  '/~/c/_react_commonjs-external.js',
-  '/~/c/bs-Toggle.js',
-  '/~/bs-FlyoutMenu-Component.js'
+  '/styles.css?v=20260827-3',
+  '/site-components.js?v=20260827-1',
+  '/fonts/share-400.woff2',
+  '/fonts/share-700.woff2',
+  '/fonts/squada-one-400.woff2',
+  '/img/043.jpg',
+  '/img/044.webp'
 ];
 
 // Install event - cache resources
@@ -94,8 +81,8 @@ self.addEventListener('push', function(event) {
   if (event.data) {
     const options = {
       body: event.data.text(),
-      icon: '/img1.wsimg.com/isteam/ip/a5031d39-e467-4821-8707-2384810ca2bc/favicon/b1f9fc74-b903-4704-87bd-0dbc055e696f.jpg/~/rs=w32,h32,m.jpeg',
-      badge: '/img1.wsimg.com/isteam/ip/a5031d39-e467-4821-8707-2384810ca2bc/favicon/b1f9fc74-b903-4704-87bd-0dbc055e696f.jpg/~/rs=w16,h16,m.jpeg'
+      icon: '/img/043.jpg',
+      badge: '/img/043.jpg'
     };
 
     event.waitUntil(
