@@ -4,9 +4,9 @@
   "display": "standalone",
   "icons": [
     {
-      "sizes": "174x120",
+      "sizes": "512x512",
       "type": "image/png",
-      "src": "img/044.png",
+      "src": "img/favicon.png",
       "purpose": "any"
     }
   ],

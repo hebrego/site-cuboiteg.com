@@ -1,16 +1,17 @@
 // Service Worker for Sitiocubo Website
 // Provides caching and offline functionality
 
-const CACHE_NAME = 'sitiocubo-v4';
+const CACHE_NAME = 'sitiocubo-v7';
 const urlsToCache = [
   '/',
   '/index.html',
-  '/styles.css?v=20260827-3',
-  '/site-components.js?v=20260827-1',
+  '/styles.css?v=20260827-6',
+  '/site-components.js?v=20260827-4',
   '/fonts/share-400.woff2',
   '/fonts/share-700.woff2',
   '/fonts/squada-one-400.woff2',
-  '/img/043.jpg',
+  '/favicon.ico',
+  '/img/favicon.png',
   '/img/044.webp'
 ];
 
@@ -26,10 +27,32 @@ self.addEventListener('install', function(event) {
         console.log('Cache install failed:', error);
       })
   );
+  self.skipWaiting();
 });
 
-// Fetch event - serve cached content when offline
+// Always request current HTML first; use the cache only as an offline fallback.
 self.addEventListener('fetch', function(event) {
+  if (event.request.mode === 'navigate' || event.request.destination === 'document') {
+    event.respondWith(
+      fetch(event.request)
+        .then(function(response) {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(function(cache) {
+              cache.put(event.request, copy);
+            });
+          }
+          return response;
+        })
+        .catch(function() {
+          return caches.match(event.request).then(function(response) {
+            return response || caches.match('/index.html');
+          });
+        })
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request)
       .then(function(response) {
@@ -60,6 +83,8 @@ self.addEventListener('activate', function(event) {
           }
         })
       );
+    }).then(function() {
+      return self.clients.claim();
     })
   );
 });
@@ -81,8 +106,8 @@ self.addEventListener('push', function(event) {
   if (event.data) {
     const options = {
       body: event.data.text(),
-      icon: '/img/043.jpg',
-      badge: '/img/043.jpg'
+      icon: '/img/favicon.png',
+      badge: '/img/favicon.png'
     };
 
     event.waitUntil(

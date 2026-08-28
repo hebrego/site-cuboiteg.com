@@ -46,15 +46,18 @@ ul{margin-top:0}
 .site-nav-toggle{display:none;width:48px;height:44px;padding:10px;border:0;background:transparent;cursor:pointer}
 .site-nav-toggle>span:not(.sr-only){display:block;height:2px;margin:5px 0;background:var(--ink)}
 
-.home-hero{min-height:520px;padding:72px 0;background:var(--charcoal);border-bottom:10px solid var(--yellow)}
-.home-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,.9fr);align-items:center;gap:70px}
+.home-hero{min-height:600px;padding:18px 0;background:var(--charcoal)}
+.home-hero .container{width:min(calc(100% - 80px),1720px)}
+.home-hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(460px,.92fr);align-items:center;gap:64px}
 .hero-visual{display:flex;justify-content:center}
-.hero-image{width:min(100%,650px)}
+.hero-image{width:min(100%,780px)}
 .hero-copy{text-align:center}
-.hero-lead{color:#d5d5d5;text-transform:uppercase}
-.social-strip{display:flex;min-height:76px;align-items:center;justify-content:center;gap:34px;padding:16px 24px;background:var(--yellow);color:var(--ink);font-size:15px;font-weight:700;text-transform:uppercase}
-.social-strip a{text-decoration:none}
-.social-strip a:hover{text-decoration:underline}
+.hero-copy h1{max-width:720px;margin-inline:auto;font-size:clamp(44px,4vw,58px);line-height:1.16}
+.hero-lead{max-width:650px;margin:0 auto 32px;color:#aaa;font-family:"Squada One",Impact,sans-serif;font-size:clamp(25px,2.1vw,34px);line-height:1.35;letter-spacing:.025em;text-transform:uppercase}
+.social-strip{display:flex;min-height:150px;align-items:center;justify-content:center;gap:58px;padding:24px;background:var(--yellow);color:var(--ink);font-size:15px;font-weight:700;text-transform:uppercase}
+.social-strip a{display:grid;width:48px;height:48px;place-items:center;background:transparent;color:var(--ink);text-decoration:none;transition:transform .2s ease}
+.social-strip a:hover{transform:translateY(-2px)}
+.social-strip svg{width:30px;height:30px;fill:currentColor}
 
 .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .service-card{display:flex;min-width:0;flex-direction:column;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
@@ -126,7 +129,12 @@ ul{margin-top:0}
 .site-footer-panel a:hover{text-decoration:underline}
 .site-footer address{display:grid;gap:10px;font-style:normal}
 .site-footer-social{display:flex;gap:10px;margin-top:22px}
-.site-footer-social a{display:grid;width:38px;height:38px;place-items:center;border:1px solid rgba(255,255,255,.55);border-radius:50%;font-size:13px;font-weight:700;text-decoration:none}
+.site-footer-social a{display:grid;width:42px;height:42px;place-items:center;border:1px solid rgba(255,255,255,.7);border-radius:50%;color:var(--white);text-decoration:none;transition:background-color .2s ease,color .2s ease,transform .2s ease}
+.site-footer-social a:hover{background:rgba(255,255,255,.14);color:var(--white);transform:translateY(-2px)}
+.site-footer-social svg{width:25px;height:25px;fill:currentColor}
+.whatsapp-float{position:fixed;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));z-index:50;display:grid;width:64px;height:64px;place-items:center;border:2px solid rgba(255,255,255,.9);border-radius:50%;background:#25d366;color:var(--white);box-shadow:0 8px 28px rgba(0,0,0,.32);transition:transform .2s ease,box-shadow .2s ease}
+.whatsapp-float:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 34px rgba(0,0,0,.38)}
+.whatsapp-float svg{width:38px;height:38px;fill:currentColor}
 .site-footer-bottom{display:flex;justify-content:space-between;gap:24px;padding:24px 0;border-top:1px solid rgba(255,255,255,.35);font-size:14px}
 .site-footer-bottom p{margin:0}
 
@@ -135,7 +143,7 @@ ul{margin-top:0}
   .site-navigation{position:absolute;top:100%;left:0;right:0;display:none;padding:18px 24px 26px;background:var(--white);border-top:1px solid #eee;box-shadow:var(--shadow)}
   .site-navigation.is-open{display:grid}.site-navigation>a,.site-nav-group>summary{padding-inline:0}
   .site-dropdown{position:static;display:none;width:auto;border:0;box-shadow:none;padding:0 0 8px 18px}.site-nav-group[open] .site-dropdown{display:grid}
-  .home-hero-grid{grid-template-columns:1fr;gap:24px}.hero-visual{order:2}.hero-image{width:min(100%,520px)}
+  .home-hero{padding:42px 0}.home-hero .container{width:min(calc(100% - 48px),var(--container))}.home-hero-grid{grid-template-columns:1fr;gap:30px}.hero-visual{order:2}.hero-image{width:min(100%,560px)}
   .service-grid,.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .software-layout{align-items:flex-start;flex-direction:column}.contact-layout,.location-layout{grid-template-columns:1fr;gap:42px}
   .site-footer-inner{grid-template-columns:1fr 1fr}.site-footer-brand{grid-column:1/-1}
@@ -143,11 +151,11 @@ ul{margin-top:0}
 
 @media (max-width:600px){
   body{font-size:17px}.container,.site-header,.site-footer-inner,.site-footer-bottom{width:min(calc(100% - 32px),var(--container))}.section{padding:64px 0}
-  .home-hero{padding:54px 0}.hero-copy{text-align:left}.social-strip{flex-wrap:wrap;gap:10px 22px}
+  .home-hero{min-height:0;padding:48px 0}.home-hero .container{width:min(calc(100% - 32px),var(--container))}.hero-copy{text-align:center}.hero-copy h1{font-size:clamp(40px,13vw,54px)}.hero-lead{font-size:clamp(24px,8vw,30px)}.social-strip{min-height:112px;flex-wrap:wrap;gap:20px 30px}
   .service-grid,.feature-grid,.form-grid{grid-template-columns:1fr}.card-media{height:220px}.image-stage{height:290px}
   .brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-form{padding:22px}
-  .software-images{grid-template-columns:1fr}
+  .software-images{grid-template-columns:1fr}.whatsapp-float{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:56px;height:56px}.whatsapp-float svg{width:33px;height:33px}
   .site-footer-inner{grid-template-columns:1fr;gap:34px;padding-top:54px}.site-footer-brand{grid-column:auto}.site-footer-bottom{align-items:flex-start;flex-direction:column}
 }
 
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button,.contact-form button{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button,.contact-form button,.social-strip a,.site-footer-social a,.whatsapp-float{transition:none}}
